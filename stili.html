@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loadout · 11 proposte di stile</title>
+<style>
+  :root{color-scheme:light dark}
+  body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:#e9ebef;color:#151a22}
+  @media (prefers-color-scheme:dark){body{background:#0d1015;color:#e6e9ee}}
+  header{padding:20px 24px 8px;max-width:1200px}
+  h1{margin:0 0 4px;font-size:22px}
+  p{margin:0;color:#667}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px}
+  .bar b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#667;align-self:center;margin-right:4px}
+  .bar button{border:1px solid #c9ced8;background:#fff;color:#151a22;border-radius:999px;padding:7px 14px;font:600 13.5px system-ui;cursor:pointer}
+  .bar button.on{background:#151a22;color:#fff;border-color:#151a22}
+  .row{display:flex;gap:28px;overflow-x:auto;padding:12px 24px 32px;scroll-snap-type:x mandatory}
+  figure{margin:0;flex:none;scroll-snap-align:start}
+  figcaption{margin:0 0 10px}
+  figcaption b{display:block;font-size:17px}
+  figcaption span{color:#667;font-size:13px}
+  .phone{width:390px;height:780px;border-radius:44px;padding:12px;background:#111;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Loadout · 11 proposte di stile</h1>
+  <p>Stessa app, stessi dati di prova. Scegli la schermata e il modo chiaro/scuro; scorri di lato per vedere tutti i temi. Nell’app il tema si cambia da Altro → Aspetto.</p>
+</header>
+<div class="bar" id="tabs"><b>Schermata</b></div>
+<div class="bar" id="modes"><b>Modo</b></div>
+<div class="row" id="row"></div>
+<script>
+const THEMES = [
+  ['ferro', 'Ferro · predefinito', 'Sala pesi: grafite, rosso, maiuscole alte', 'dark'],
+  ['log', 'Log', 'Come l’MTG Match Log: pulito, blu, Archivo + Inter', 'light'],
+  ['carbon', 'Carbon', 'Palestra: nero e lime, titoli condensati maiuscoli', 'dark'],
+  ['diario', 'Diario', 'Carta calda e titoli serif, da quaderno', 'light'],
+  ['clinica', 'Clinica', 'App salute: verde acqua, card morbide', 'light'],
+  ['sport', 'Sport', 'Energico: gradiente arancio-magenta', 'light'],
+  ['aurora', 'Aurora · nuovo', 'Notte, card di vetro, gradiente viola-azzurro', 'dark'],
+  ['swiss', 'Swiss · nuovo', 'Bianco e nero, un solo rosso, numeri grandi', 'light'],
+  ['pastello', 'Pastello · nuovo', 'Lilla e pesca, tutto arrotondato', 'light'],
+  ['bosco', 'Bosco · nuovo', 'Sabbia, verde oliva e senape', 'light'],
+  ['terminale', 'Terminale · nuovo', 'Numeri monospace, ambra su nero', 'dark']
+];
+const TABS = [['oggi', 'Oggi'], ['allena', 'Allena'], ['cal', 'Calendario'], ['grafici', 'Grafici'], ['altro', 'Altro']];
+const MODES = [['nat', 'Ognuno il suo'], ['light', 'Tutti chiari'], ['dark', 'Tutti scuri']];
+let tab = 'oggi', mode = 'nat';
+function draw() {
+  document.getElementById('tabs').innerHTML = '<b>Schermata</b>' + TABS.map(([k, l]) => `<button class="${k === tab ? 'on' : ''}" data-t="${k}">${l}</button>`).join('');
+  document.getElementById('modes').innerHTML = '<b>Modo</b>' + MODES.map(([k, l]) => `<button class="${k === mode ? 'on' : ''}" data-m="${k}">${l}</button>`).join('');
+  document.getElementById('row').innerHTML = THEMES.map(([id, name, desc, nat]) => {
+    const m = mode === 'nat' ? nat : mode;
+    return `<figure><figcaption><b>${name}</b><span>${desc}</span></figcaption><div class="phone"><iframe title="${name}" src="index.html?demo=1&theme=${id}&mode=${m}&tab=${tab}"></iframe></div></figure>`;
+  }).join('');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.t) tab = b.dataset.t; if (b.dataset.m) mode = b.dataset.m; draw();
+});
+draw();
+</script>
+</body>
+</html>

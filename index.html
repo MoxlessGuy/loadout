@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loadout</title>
+<meta name="description" content="Diario di dieta, allenamento, sonno e benessere. I dati restano sul dispositivo.">
+<meta name="theme-color" content="#0e0f11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Loadout">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<!-- iPhone launch images: the first frame of the animated start below, one per screen size -->
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash-750x1334.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontlink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=6">
+<style>
+/* Animated start: the dumbbell is loaded plate by plate (big, medium, small) while the red ring fills,
+   the arrow snaps in, then the screen fades into the app.
+   Same size and place as the iPhone launch images (empty bar, dim ring), so the hand-over is seamless. */
+#splash{position:fixed;inset:0;z-index:100;background:#0e0f11;display:flex;align-items:center;justify-content:center;transition:opacity .3s ease,visibility 0s linear .3s}
+#splash svg{width:215px;height:215px;display:block;overflow:visible}
+#splash.out{opacity:0;visibility:hidden}
+#splash.out svg{transform:scale(1.06);transition:transform .3s ease}
+#splash .arc{stroke-dasharray:786;stroke-dashoffset:786;animation:sp-fill .7s cubic-bezier(.5,0,.2,1) .08s forwards}
+#splash .cap{opacity:0;animation:sp-in .06s linear .08s forwards}
+#splash .head{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);animation:sp-pop .24s cubic-bezier(.3,1.7,.5,1) .7s forwards}
+#splash .glow{opacity:0;animation:sp-in .35s ease .72s forwards}
+#splash .pl.r{animation:sp-pr .24s cubic-bezier(.2,.9,.3,1) both}
+#splash .pl.l{animation:sp-pl .24s cubic-bezier(.2,.9,.3,1) both}
+#splash .pl.p1{animation-delay:.14s}
+#splash .pl.p2{animation-delay:.34s}
+#splash .pl.p3{animation-delay:.54s}
+@keyframes sp-pr{from{opacity:0;transform:translateX(52px)}55%{opacity:1}80%{transform:translateX(-2px)}to{opacity:1;transform:none}}
+@keyframes sp-pl{from{opacity:0;transform:translateX(-52px)}55%{opacity:1}80%{transform:translateX(2px)}to{opacity:1;transform:none}}
+@keyframes sp-fill{to{stroke-dashoffset:0}}
+@keyframes sp-in{to{opacity:1}}
+@keyframes sp-pop{to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<script>
+/* pick the theme before first paint, so there is no flash */
+(function () {
+  try {
+    var c = JSON.parse(localStorage.getItem('restart.v1.cfg') || '{}'), p = new URLSearchParams(location.search);
+    var t = p.get('theme') || c.theme || 'ferro', m = p.get('mode') || c.mode || 'dark';
+    var dark = m === 'dark' || (m === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = t; document.documentElement.dataset.mode = dark ? 'dark' : 'light';
+  } catch (e) { document.documentElement.dataset.theme = 'ferro'; document.documentElement.dataset.mode = 'dark'; }
+})();
+</script>
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <svg viewBox="0 0 512 512">
+    <defs>
+      <linearGradient id="sp-rg" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="432"><stop offset="0" stop-color="#ff4a5a"/><stop offset="1" stop-color="#a80e24"/></linearGradient>
+      <radialGradient id="sp-gl" gradientUnits="userSpaceOnUse" cx="256" cy="262" r="250"><stop offset="0" stop-color="#ff3347" stop-opacity=".3"/><stop offset="1" stop-color="#ff3347" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle class="glow" cx="256" cy="262" r="250" fill="url(#sp-gl)"/>
+    <g opacity=".16"><path d="M331 132.1A150 150 0 1 1 181 132.1" fill="none" stroke="#ff3347" stroke-width="40"/><circle cx="331" cy="132.1" r="20" fill="#ff3347"/><polygon points="229.5,104.1 160,95.7 202,168.5" fill="#ff3347"/></g>
+    <path class="arc" d="M331 132.1A150 150 0 1 1 181 132.1" fill="none" stroke="url(#sp-rg)" stroke-width="40"/>
+    <circle class="cap" cx="331" cy="132.1" r="20" fill="url(#sp-rg)"/>
+    <polygon class="head" points="229.5,104.1 160,95.7 202,168.5" fill="url(#sp-rg)"/>
+    <rect x="144" y="254" width="224" height="16" rx="8" fill="#aeb3bd"/>
+    <rect x="219" y="242" width="9" height="40" rx="3" fill="#f5f6f8"/><rect x="284" y="242" width="9" height="40" rx="3" fill="#f5f6f8"/>
+    <rect class="pl l p1" x="192" y="202" width="24" height="120" rx="6" fill="#f5f6f8"/><rect class="pl r p1" x="296" y="202" width="24" height="120" rx="6" fill="#f5f6f8"/>
+    <rect class="pl l p2" x="169" y="216" width="19" height="92" rx="5" fill="#f5f6f8"/><rect class="pl r p2" x="324" y="216" width="19" height="92" rx="5" fill="#f5f6f8"/>
+    <rect class="pl l p3" x="151" y="230" width="14" height="64" rx="4" fill="#f5f6f8"/><rect class="pl r p3" x="347" y="230" width="14" height="64" rx="4" fill="#f5f6f8"/>
+  </svg>
+</div>
+<script>
+/* hide the start screen after about a second (at once with ?splash=0) */
+(function () {
+  var s = document.getElementById('splash'), skip = /[?&]splash=0/.test(location.search);
+  if (skip) { s.remove(); return; }
+  setTimeout(function () { s.classList.add('out'); setTimeout(function () { s.remove(); }, 400); }, 1050);
+})();
+</script>
+<div class="app">
+  <header class="top" id="top"></header>
+  <main id="main"></main>
+</div>
+<nav class="tabbar" aria-label="Sezioni"><div class="tabbar-in" id="tabs"></div></nav>
+<div id="timer"></div>
+<div id="overlay"></div>
+<div id="toast" aria-live="polite"></div>
+<noscript><p style="padding:20px">Loadout ha bisogno di JavaScript.</p></noscript>
+<script src="program.js?v=6"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
